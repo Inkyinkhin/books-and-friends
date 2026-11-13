@@ -1,0 +1,129 @@
+{
+  "docs": [
+    {
+      "author_key": ["OL22098A"],
+      "author_name": ["Lewis Carroll"],
+      "cover_edition_key": "OL31754751M",
+      "cover_i": 10527843,
+      "edition_count": 3548,
+      "key": "/works/OL138052W",
+      "title": "Alice's Adventures in Wonderland"
+    },
+    {
+      "author_key": [
+        "OL22098A",
+        "OL2986493A",
+        "OL11349488A",
+        "OL25109A",
+        "OL1358245A",
+        "OL1019457A",
+        "OL10897799A",
+        "OL10869251A",
+        "OL11051875A",
+        "OL10285025A",
+        "OL31574A",
+        "OL3534738A",
+        "OL9277846A",
+        "OL316742A",
+        "OL1019457A",
+        "OL8040480A",
+        "OL16224834A",
+        "OL16279429A",
+        "OL2275202A",
+        "OL9366341A"
+      ],
+      "author_name": [
+        "Lewis Carroll",
+        "Lucy Etheldred Broadwood",
+        "Mohammad Burton",
+        "Mitchell, Adrian",
+        "Clemence Dane",
+        "John Tenniel",
+        "Elenore Abbott",
+        "Mohammed Ayya",
+        "Alphagamma",
+        "Classic Collections",
+        "C. S. Lewis",
+        "Dmitry Orlov",
+        "Blanche McManus",
+        "Blanche McManus",
+        "John Tenniel",
+        "Elenore Plaisted Abbott",
+        "Lewis Carroll",
+        "John Tenniel",
+        "Fritz Kredel",
+        "Lewis Carol"
+      ],
+      "cover_edition_key": "OL25129289M",
+      "cover_i": 8595966,
+      "edition_count": 645,
+      "key": "/works/OL151411W",
+      "title": "Alice's Adventures in Wonderland / Through the Looking Glass"
+    },
+    {
+      "author_key": ["OL22098A"],
+      "author_name": ["Lewis Carroll"],
+      "cover_i": 10527372,
+      "edition_count": 30,
+      "key": "/works/OL138064W",
+      "title": "Alice's Adventures in Wonderland / Through the Looking-Glass / The Hunting of the Snark"
+    },
+    {
+      "author_key": ["OL22098A"],
+      "author_name": ["Lewis Carroll"],
+      "cover_edition_key": "OL49952812M",
+      "cover_i": 14547646,
+      "edition_count": 5,
+      "key": "/works/OL151449W",
+      "title": "Alice in Wonderland (Alice's Adventures in Wonderland / Through the Looking Glass / Phantasmagoria / A Sea Dirge / Poeta fit, non nascitur /The Hunting of the Snark / A Tangled Tale)"
+    },
+    {
+      "author_key": ["OL2662742A", "OL22098A"],
+      "author_name": ["Jennifer Bassett", "Lewis Carroll"],
+      "cover_i": 1123322,
+      "edition_count": 3,
+      "key": "/works/OL8000394W",
+      "title": "Alice's Adventures in Wonderland [adaptation]"
+    },
+    {
+      "author_key": ["OL22098A"],
+      "author_name": ["Lewis Carroll"],
+      "cover_edition_key": "OL37038817M",
+      "cover_i": 12617833,
+      "edition_count": 5,
+      "key": "/works/OL8278328W",
+      "title": "The Complete Illustrated Works (Alice's Adventures in Wonderland / Alice's Adventures Under Ground / Hunting of the Snark / Rhyme? and Reason? / Sylvie and Bruno / Sylvie and Bruno Concluded / Tangled Tale / Three Sunsets / Through the Looking-Glass and What Alice Found There)"
+    },
+    {
+      "author_key": ["OL22098A", "OL279921A"],
+      "author_name": ["Lewis Carroll", "Tove Jansson"],
+      "edition_count": 11,
+      "key": "/works/OL37870070W",
+      "title": "Alice's Adventures in Wonderland"
+    },
+    {
+      "author_key": ["OL10681620A", "OL22098A"],
+      "author_name": ["Ghost Reak Publications", "Lewis Carroll"],
+      "edition_count": 13,
+      "key": "/works/OL28897559W",
+      "title": "Alice's Adventures in Wonderland"
+    },
+    {
+      "author_key": ["OL11335209A", "OL22098A"],
+      "author_name": ["Louis Howarth", "Lewis Carroll"],
+      "cover_i": 14386192,
+      "edition_count": 11,
+      "key": "/works/OL31040865W",
+      "title": "Alice's Adventures in Wonderland"
+    },
+    {
+      "author_key": ["OL22098A"],
+      "author_name": ["Lewis Carroll"],
+      "cover_edition_key": "OL26328312M",
+      "cover_i": 8596399,
+      "edition_count": 2,
+      "key": "/works/OL17727149W",
+      "title": "Alice's Adventures in Wonderland / The Hunting of the Snark"
+    }
+  ]
+}

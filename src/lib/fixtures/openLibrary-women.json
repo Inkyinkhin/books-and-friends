@@ -1,0 +1,109 @@
+{
+  "docs": [
+    {
+      "author_key": ["OL26680A"],
+      "author_name": ["Louisa May Alcott"],
+      "cover_edition_key": "OL27300715M",
+      "cover_i": 8775559,
+      "edition_count": 1890,
+      "key": "/works/OL29983W",
+      "title": "Little Women"
+    },
+    {
+      "author_key": ["OL26680A"],
+      "author_name": ["Louisa May Alcott"],
+      "cover_i": 297691,
+      "edition_count": 32,
+      "key": "/works/OL29989W",
+      "title": "Little Women and Good Wives"
+    },
+    {
+      "author_key": ["OL26680A"],
+      "author_name": ["Louisa May Alcott"],
+      "edition_count": 1,
+      "key": "/works/OL41624372W",
+      "title": "Little Women by Louisa May Alcott - Illustrated"
+    },
+    {
+      "author_key": ["OL26680A"],
+      "author_name": ["Louisa May Alcott"],
+      "cover_edition_key": "OL39473106M",
+      "cover_i": 12873005,
+      "edition_count": 4,
+      "key": "/works/OL29986W",
+      "title": "Little Women"
+    },
+    {
+      "author_key": ["OL26680A"],
+      "author_name": ["Louisa May Alcott"],
+      "edition_count": 10,
+      "key": "/works/OL41788580W",
+      "title": "Little Women"
+    },
+    {
+      "author_key": ["OL26680A"],
+      "author_name": ["Louisa May Alcott"],
+      "cover_edition_key": "OL7776481M",
+      "cover_i": 8745402,
+      "edition_count": 2,
+      "key": "/works/OL15009883W",
+      "title": "Little Women / Good Wives / Little Men"
+    },
+    {
+      "author_key": ["OL26680A"],
+      "author_name": ["Louisa May Alcott"],
+      "cover_edition_key": "OL58723201M",
+      "cover_i": 14922164,
+      "edition_count": 9,
+      "key": "/works/OL43076457W",
+      "title": "Little Women"
+    },
+    {
+      "author_key": ["OL26680A"],
+      "author_name": ["Louisa May Alcott"],
+      "cover_edition_key": "OL62502540M",
+      "cover_i": 15249916,
+      "edition_count": 5,
+      "key": "/works/OL15009795W",
+      "title": "Little Women"
+    },
+    {
+      "author_key": [
+        "OL26680A",
+        "OL9774161A",
+        "OL13787700A",
+        "OL969224A",
+        "OL15231600A",
+        "OL28725A",
+        "OL2389039A",
+        "OL15231601A",
+        "OL6040667A",
+        "OL15602290A"
+      ],
+      "author_name": [
+        "Louisa May Alcott",
+        "Kristina Romero",
+        "Rachael Claye",
+        "Jessie Smith",
+        "May Alcott",
+        "Sarah Orne Jewett",
+        "Roberts Brothers (Boston, Mass.)",
+        "Innes & Regan",
+        "John Wilson and Son",
+        "Marian De Forest"
+      ],
+      "edition_count": 32,
+      "key": "/works/OL36900288W",
+      "title": "Little Women"
+    },
+    {
+      "author_key": ["OL8177318A", "OL26680A"],
+      "author_name": ["Wini Moranville", "Louisa May Alcott"],
+      "cover_edition_key": "OL28908168M",
+      "cover_i": 12397095,
+      "edition_count": 1,
+      "key": "/works/OL21343214W",
+      "title": "Little Women Cookbook"
+    }
+  ]
+}

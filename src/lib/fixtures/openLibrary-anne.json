@@ -1,0 +1,87 @@
+{
+  "docs": [
+    {
+      "author_key": ["OL39485A"],
+      "author_name": ["Lucy Maud Montgomery"],
+      "cover_i": 14641084,
+      "edition_count": 1299,
+      "key": "/works/OL77746W",
+      "title": "Anne of Green Gables"
+    },
+    {
+      "author_key": ["OL39485A"],
+      "author_name": ["Lucy Maud Montgomery"],
+      "cover_edition_key": "OL56299227M",
+      "cover_i": 14891873,
+      "edition_count": 101,
+      "key": "/works/OL40955314W",
+      "title": "Anne of Green Gables"
+    },
+    {
+      "author_key": ["OL39485A"],
+      "author_name": ["Lucy Maud Montgomery"],
+      "cover_edition_key": "OL42893684M",
+      "cover_i": 14639096,
+      "edition_count": 9,
+      "key": "/works/OL15106351W",
+      "title": "The Anne of Green Gables novels [8 novels]"
+    },
+    {
+      "author_key": ["OL39485A"],
+      "author_name": ["Lucy Maud Montgomery"],
+      "edition_count": 45,
+      "key": "/works/OL40306122W",
+      "title": "Anne of Green Gables"
+    },
+    {
+      "author_key": ["OL39485A"],
+      "author_name": ["Lucy Maud Montgomery"],
+      "cover_edition_key": "OL31885021M",
+      "cover_i": 10565338,
+      "edition_count": 13,
+      "key": "/works/OL3542109W",
+      "title": "Anne of Green Gables / Anne of Avonlea / Anne of the Island"
+    },
+    {
+      "author_key": ["OL39485A", "OL220782A"],
+      "author_name": ["Lucy Maud Montgomery", "Shelley Tanaka"],
+      "cover_edition_key": "OL8075018M",
+      "cover_i": 14640176,
+      "edition_count": 4,
+      "key": "/works/OL3542187W",
+      "title": "The Anne of Green Gables Diary"
+    },
+    {
+      "author_key": ["OL8353201A", "OL39485A"],
+      "author_name": ["Jan Oliveira", "Lucy Maud Montgomery"],
+      "edition_count": 0,
+      "key": "/works/OL29751180W",
+      "title": "Anne of Green Gables"
+    },
+    {
+      "author_key": ["OL39485A"],
+      "author_name": ["Lucy Maud Montgomery"],
+      "edition_count": 6,
+      "key": "/works/OL26844766W",
+      "title": "Anne of Green Gables"
+    },
+    {
+      "author_key": ["OL7863819A", "OL39485A"],
+      "author_name": ["Adam Grant", "Lucy Maud Montgomery"],
+      "cover_edition_key": "OL24375491M",
+      "cover_i": 6620020,
+      "edition_count": 2,
+      "key": "/works/OL15400381W",
+      "title": "Anne of Green Gables"
+    },
+    {
+      "author_key": ["OL39485A"],
+      "author_name": ["Lucy Maud Montgomery"],
+      "cover_edition_key": "OL8032613M",
+      "cover_i": 14638407,
+      "edition_count": 8,
+      "key": "/works/OL15106394W",
+      "title": "Anne of Green Gables / Anne of Avonlea"
+    }
+  ]
+}

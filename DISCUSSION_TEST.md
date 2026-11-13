@@ -1,6 +1,8 @@
 # Milestone 4 — Real discussion comments
 
-The real saved reading room now displays a single flat Supabase discussion. Reactions are not connected; Milestone 5 remains unstarted. The demo library keeps its existing local discussion behavior. Book-cover code and behavior are unchanged.
+**Current verification status (November 13, 2026 audit):** the owner reports core V1 main workflows manually tested, including mobile layouts at 400px. This guide remains a detailed checklist, not a claim that every failure, concurrency, authorization, device or accessibility case passed. See [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) for current feature status and remaining checks. Earlier implementation-specific observations below are historical unless explicitly updated.
+
+The real saved reading room now displays a single flat Supabase discussion. Real reactions are now connected; see REACTIONS_TEST.md. The demo library keeps its existing local discussion behavior. Book-cover code and behavior are unchanged.
 
 ## Backend and implementation decisions
 
@@ -51,4 +53,4 @@ Coverage includes service request arguments; explicit FK query construction thro
 
 Local PGlite tests execute the unchanged migration with synthetic users. They verify private discussion reads, author profile visibility after leaving, post retry deduplication, ownership rejection (including creators), preserved creation timestamps on edit, deletion, and access removal after leaving.
 
-These tests do not establish live behavior for Iney or Mina. No live Chrome comments, hosted RLS checks, actual network/credential tests, or responsive visual checks were performed by the assistant for Milestone 4. Concurrent edits use the existing backend's last successful write; no conflict-versioning or realtime feature is added. Milestone 5 remains pending user confirmation.
+These tests do not establish live behavior for Iney or Mina. No live Chrome comments, hosted RLS checks, actual network/credential tests, or responsive visual checks were performed by the assistant for Milestone 4. Concurrent edits use the existing backend's last successful write; no conflict-versioning or realtime feature is added. Milestone 5 is implemented; its remaining edge-case checks are tracked separately.

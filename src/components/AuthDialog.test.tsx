@@ -27,7 +27,8 @@ describe('Supabase account forms', () => {
   it('submits email/password sign-in to Supabase and closes on success', async () => {
     const user = userEvent.setup(),
       close = vi.fn(),
-      feedback = vi.fn()
+      feedback = vi.fn(),
+      authenticated = vi.fn()
     auth.signInWithPassword.mockResolvedValue({ error: null })
     render(
       <AuthDialog
@@ -35,6 +36,7 @@ describe('Supabase account forms', () => {
         user={null}
         onClose={close}
         onFeedback={feedback}
+        onAuthenticated={authenticated}
       />,
     )
     await user.type(
@@ -48,6 +50,7 @@ describe('Supabase account forms', () => {
       password: 'reader-password',
     })
     await waitFor(() => expect(close).toHaveBeenCalledOnce())
+    expect(authenticated).toHaveBeenCalledOnce()
   })
   it('keeps sign-in open and displays a Supabase error', async () => {
     const user = userEvent.setup(),

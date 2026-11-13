@@ -1,6 +1,6 @@
 # Supabase setup — Books & Friends
 
-The database code is ready to run. This guide describes the initial setup for project **`epczsqbkjivbelikljzu`**. If you have already applied and verified the migration, do not run it again. The current app connects My reading room and session creation to Supabase; sample reading activities remain in a separate demo library. See [Chrome reading-room checks](./READING_ROOM_TEST.md).
+This guide covers initial setup of a new Supabase project for the implemented V1 app. The existing Books & Friends project has already had its migration applied and verified by the owner: **do not run it again there**. Real library, creation, progress, public/private membership, invitations, comments, reactions and own-display-name editing are connected; the demo library remains device-local. See [README.md](./README.md) for fresh-checkout environment/run instructions and [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) for verification status.
 
 You need the Supabase dashboard for the project. You do **not** need to give this app a database password, secret key, or service-role key.
 
@@ -77,7 +77,7 @@ In the project's **Data API** settings, keep the Data API enabled and `public` a
 
 Do not manually add blanket table write grants or permissive policies. The migration deliberately allows the client to read permitted rows through RLS and perform mutations only through functions that validate the current user. Signed-in users cannot directly insert, update, or delete table rows, including their own memberships. See [Supabase database functions](https://supabase.com/docs/guides/database/functions) and [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security).
 
-You do not need a Storage bucket, an Edge Function, or a Realtime publication for this first backend integration. Search and product notifications remain out of scope.
+You do not need a Storage bucket, an Edge Function, or a Realtime publication for V1. Search and product notifications remain out of scope.
 
 ## 6. Check the existing account flow
 

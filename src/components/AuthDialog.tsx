@@ -20,6 +20,7 @@ interface AuthDialogProps {
   user: User | null
   onClose: () => void
   onFeedback: (text: string) => void
+  onAuthenticated?: () => void
   onProfileSaved?: (user: User, profile: OwnProfile) => void
   onResetPassword?: () => void
 }
@@ -48,11 +49,13 @@ function AuthenticationForm({
   user,
   onClose,
   onFeedback,
+  onAuthenticated,
 }: {
   mode: FormMode
   user: User | null
   onClose: () => void
   onFeedback: (text: string) => void
+  onAuthenticated?: () => void
 }) {
   const [mode, setMode] = useState(initialMode)
   const [busy, setBusy] = useState(false)
@@ -87,6 +90,7 @@ function AuthenticationForm({
           password,
         })
         if (error) throw error
+        onAuthenticated?.()
         onFeedback('Welcome back. Your account is signed in.')
         onClose()
       } else if (mode === 'signup') {
@@ -103,6 +107,7 @@ function AuthenticationForm({
         })
         if (error) throw error
         if (data.session) {
+          onAuthenticated?.()
           onFeedback('Your account is ready. Welcome to Books & Friends.')
           onClose()
         } else

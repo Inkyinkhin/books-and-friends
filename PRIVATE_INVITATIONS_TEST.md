@@ -1,6 +1,8 @@
 # Milestone 3 — Private reading session invitations
 
-This milestone connects the existing private-session backend to the web app. It does not implement real comments or reactions. No schema, migration, RLS, hosted account, or existing data changes were made during implementation.
+**Current verification status (November 13, 2026 audit):** the owner reports core V1 main workflows manually tested, including mobile layouts at 400px. This guide remains a detailed checklist, not a claim that every failure, concurrency, authorization, device or accessibility case passed. See [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) for current feature status and remaining checks. Earlier implementation-specific observations below are historical unless explicitly updated.
+
+This milestone connects the existing private-session backend to the web app. Comments and reactions were implemented in subsequent milestones. No schema, migration, RLS, hosted account, or existing data changes were made during implementation.
 
 ## Implemented flow and RPCs
 
@@ -57,4 +59,4 @@ Coverage includes the existing private creation tests and public-discovery exclu
 
 Local PGlite tests execute the unchanged migration with isolated synthetic users to verify atomic private creation, outsider denial, limited preview fields, token validation, noncreator sharing, revocation of sharing access on leaving, duplicate membership prevention, and restored progress after rejoining. Frontend tests mock Supabase transport. Neither test layer establishes hosted behavior for Mina/Iney.
 
-Live Supabase authorization, cross-profile joining/persistence, actual clipboard handling, email callbacks, and responsive Chrome layout remain for manual verification. Milestone 4 (Discussion Comments) is not implemented.
+The owner reports core private-session and multi-user workflows tested, including 400px layouts. Detailed hosted permission edge cases, denied clipboard access, email callbacks in another tab, concurrency and wider browser/layout coverage are not individually certified. Milestone 4 discussion and Milestone 5 reactions are now implemented.

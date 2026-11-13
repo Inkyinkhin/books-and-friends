@@ -1,5 +1,7 @@
 # Profile identity and Edit profile enhancement
 
+**Current verification status (November 13, 2026 audit):** the owner reports core V1 main workflows manually tested, including mobile layouts at 400px. This guide remains a detailed checklist, not a claim that every failure, concurrency, authorization, device or accessibility case passed. See [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) for current feature status and remaining checks. Earlier implementation-specific observations below are historical unless explicitly updated.
+
 ## Diagnosis and supported scope
 
 The code had a concrete account-isolation risk. The old account dialog was keyed only by `dialog` and initialized its name from Auth metadata once; its read-only email used `defaultValue`. Switching accounts while that form remained open could leave account A's fields/draft visible with account B's current Auth session. The old save called shared `auth.updateUser` without checking the account that opened the form. It could therefore apply A's stale name draft to the currently signed-in B. This was a stale form/write-target problem, not merely avatar styling.
@@ -21,7 +23,7 @@ The existing backend supports **display-name editing**, through Auth metadata an
 - The captured bearer token binds the request to the verified original account even if another tab changes the shared SDK session mid-request. The response cannot overwrite the SDK's newly switched session because the service does not save/replace shared Auth session storage. The existing database trigger updates the matching profile row. A subsequent own-profile SELECT confirms the saved name before UI success.
 - The canonical own-profile hook hides another account's cached row immediately and ignores stale reads or confirmations. Navigation prefers this saved profile row over cached Auth metadata, including after a full reload. Existing Auth-session persistence remains managed by Supabase; this feature stores no additional profile cache/tokens in browser storage.
 - Confirmed names flow to the navigation, own participant row, session creator attribution where applicable, own existing comment authors, and current-user initials avatars without changing membership/progress/comment IDs or remounting/discarding discussion drafts. Discovery/account lists refresh after a confirmed save. Other accounts see new joined profile names when they refresh their room/discussion; there is no realtime subscription.
-- The previous account sign-out and password-reset entry points are retained; no new password/email/photo functionality is introduced. The original login, registration, recovery, public/private membership, invitation, comment, progress, and cover flows remain in scope for regression checks. Milestone 5 remains unstarted.
+- The previous account sign-out and password-reset entry points are retained; no new password/email/photo functionality is introduced. The original login, registration, recovery, public/private membership, invitation, comment, progress, and cover flows remain in scope for regression checks. Milestone 5 is now implemented.
 
 ## Chrome test with two existing accounts
 
@@ -46,4 +48,4 @@ Service tests verify own UUID filters, captured-token request scope during a sha
 
 Local PostgreSQL tests execute the unchanged migration against synthetic users to verify profile-trigger synchronization, one-user-only changes, stable membership/progress/comment references, updated author joins, and rejection of direct writes to another profile/Auth record. The Auth HTTP boundary is mocked in frontend tests; PGlite does not implement hosted GoTrue authorization.
 
-Run `npm run test`, `npm run typecheck`, `npm run format:check`, and `npm run build`. Live hosted identity isolation, actual Auth/CORS/trigger confirmation, same-browser cross-tab events, and responsive Chrome checks remain pending. No hosted profile, account, or reading data was changed by the assistant.
+Run `npm run test`, `npm run typecheck`, `npm run format:check`, and `npm run build`. The owner reports the main profile workflows manually verified and core mobile layouts checked at 400px. Deployed Auth/CORS failures, shared-tab account races and the complete accessibility/device checklist remain targeted checks. No hosted profile, account, or reading data was changed by the assistant.

@@ -1,6 +1,8 @@
 # Automatic Open Library covers
 
-This UI change uses the shared `Cover` component for My reading room, Explore cards/previews, and saved room details. It also keeps shared demo covers consistent. It does not change any book/session record, RPC, Supabase configuration, membership, or authentication behavior. Private invitations remain intact; Milestone 4 is not started.
+**Current verification status (November 13, 2026 audit):** the owner reports core V1 main workflows manually tested, including mobile layouts at 400px. This guide remains a detailed checklist, not a claim that every failure, concurrency, authorization, device or accessibility case passed. See [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) for current feature status and remaining checks. Earlier implementation-specific observations below are historical unless explicitly updated.
+
+This UI change uses the shared `Cover` component for My reading room, Explore cards/previews, and saved room details. It also keeps shared demo covers consistent. It does not change any book/session record, RPC, Supabase configuration, membership, or authentication behavior. Private invitations, real discussion and emoji reactions remain intact.
 
 ## Verified sources
 
@@ -76,4 +78,4 @@ Public API response snapshots are stored under `src/lib/fixtures/openLibrary-*.j
 6. Check existing public/private lists and details, own-progress saving, and invitation access. Block the API/image domains to confirm generated fallback remains. No records need editing and no new books are inserted by this fix.
 7. Cached misses expire after one hour without extending their life on reads. Revisit/remount after expiry to revalidate, or reload immediately to clear the cache. An unchanged mounted cover does not poll automatically.
 
-The source association and regression behavior were verified; the current Chrome DOM, its actual Alice URL, and responsive layout were not independently inspected during this diagnosis. Milestone 4 remains unstarted.
+The source association and regression behavior were verified; the current Chrome DOM, its actual Alice URL, and responsive layout were not independently inspected during this diagnosis. Milestones 4 and 5 were subsequently implemented.

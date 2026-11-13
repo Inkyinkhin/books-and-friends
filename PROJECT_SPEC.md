@@ -3,8 +3,8 @@
 **Product:** Web application  
 **Backend:** Supabase  
 **Version:** MVP / v1  
-**Status:** Draft for review  
-**Date:** November 11, 2026
+**Status:** V1 core implemented; owner-reported main-workflow and 400px mobile testing; release edge cases remain  
+**Date:** November 11, 2026; implementation audit November 13, 2026
 
 ## 1. Product overview
 
@@ -36,28 +36,28 @@ Targets can be set after initial usage establishes a baseline.
 
 ## 3. Confirmed scope
 
-| Area | v1 requirement |
-| --- | --- |
-| Registration | Anyone can register and become a member. |
-| Session creation | Any registered member can create a session. |
-| Session visibility | The creator chooses public or private when creating the session. |
-| Host permissions | The host receives no additional ongoing permissions. |
-| Books | Each session contains exactly one book. |
-| Book details | Book title, author, and chapter information are entered manually. |
-| Progress | Count completed chapters and display progress as a bar. |
-| Discussion | One flat discussion per session; no nested replies. |
-| Reactions | A member can use multiple distinct emoji on the same comment. |
-| Notifications | Excluded. |
-| Search | Excluded. |
+| Area               | v1 requirement                                                    |
+| ------------------ | ----------------------------------------------------------------- |
+| Registration       | Anyone can register and become a member.                          |
+| Session creation   | Any registered member can create a session.                       |
+| Session visibility | The creator chooses public or private when creating the session.  |
+| Host permissions   | The host receives no additional ongoing permissions.              |
+| Books              | Each session contains exactly one book.                           |
+| Book details       | Book title, author, and chapter information are entered manually. |
+| Progress           | Count completed chapters and display progress as a bar.           |
+| Discussion         | One flat discussion per session; no nested replies.               |
+| Reactions          | A member can use multiple distinct emoji on the same comment.     |
+| Notifications      | Excluded.                                                         |
+| Search             | Excluded.                                                         |
 
 ## 4. Working assumptions
 
-The following choices make the MVP concrete and should be confirmed before implementation:
+These decisions describe the implemented V1. Verification status is recorded in Section 12 and IMPLEMENTATION_PLAN.md:
 
 1. **Private access:** Private sessions use an unguessable shareable invitation link. A registered member with the link can join without approval. Participants can copy and share this same link; hosts have no exclusive invitation controls. Private means unlisted and access-restricted, rather than individually approved membership.
 2. **Chapter input:** The creator enters a positive total chapter count. Custom chapter titles and chapter content are outside v1.
 3. **Progress input:** Members select their last completed chapter, from zero through the total. Chapters are assumed to be read in order, and members may correct their progress downward.
-4. **Account access:** Email and password authentication with email verification is the initial sign-in method.
+4. **Account access:** Email/password is the implemented sign-in method; email confirmation is configured in Supabase rather than enforced by frontend code. The recommended project setup enables it.
 5. **Scheduling:** Sessions have no required dates, deadlines, or automatic closure.
 6. **Fixed session setup:** Book details and visibility cannot be changed after creation. This avoids adding host-only edit permissions and keeps existing progress meaningful.
 7. **Member content controls:** Members can edit and delete their own comments. There are no in-app moderation roles in v1.
@@ -67,21 +67,21 @@ The following choices make the MVP concrete and should be confirmed before imple
 
 “Host” identifies the member who created a session; it is attribution, not a separate authorization role. Creating a session automatically joins its creator as a participant.
 
-| Action | Visitor | Registered nonparticipant | Session participant |
-| --- | --- | --- | --- |
-| Register or sign in | Yes | Already signed in | Already signed in |
-| View public session directory and previews | No | Yes | Yes |
-| Create a session | No | Yes | Yes |
-| Preview a private session | No | With valid invitation link | Yes |
-| Join a public session | No | Yes | Already joined |
-| Join a private session | No | With valid invitation link | Already joined |
-| Read session discussion and participant progress | No | No | Yes |
-| Update own progress | No | No | Yes |
-| Post comments and add or remove own reactions | No | No | Yes |
-| Edit or delete own comments | No | No | Yes |
-| Copy private invitation link | No | No | Yes, for that private session |
-| Leave a session | No | No | Yes |
-| Edit session settings, remove participants, or moderate others' comments | No | No | No |
+| Action                                                                   | Visitor | Registered nonparticipant  | Session participant           |
+| ------------------------------------------------------------------------ | ------- | -------------------------- | ----------------------------- |
+| Register or sign in                                                      | Yes     | Already signed in          | Already signed in             |
+| View public session directory and previews                               | No      | Yes                        | Yes                           |
+| Create a session                                                         | No      | Yes                        | Yes                           |
+| Preview a private session                                                | No      | With valid invitation link | Yes                           |
+| Join a public session                                                    | No      | Yes                        | Already joined                |
+| Join a private session                                                   | No      | With valid invitation link | Already joined                |
+| Read session discussion and participant progress                         | No      | No                         | Yes                           |
+| Update own progress                                                      | No      | No                         | Yes                           |
+| Post comments and add or remove own reactions                            | No      | No                         | Yes                           |
+| Edit or delete own comments                                              | No      | No                         | Yes                           |
+| Copy private invitation link                                             | No      | No                         | Yes, for that private session |
+| Leave a session                                                          | No      | No                         | Yes                           |
+| Edit session settings, remove participants, or moderate others' comments | No      | No                         | No                            |
 
 The creator follows the same rules as all other participants, including the ability to leave. Sessions do not require an active host to remain usable.
 
@@ -90,11 +90,11 @@ The creator follows the same rules as all other participants, including the abil
 ### 6.1 Register and sign in
 
 1. A visitor registers with email, password, and display name.
-2. The member verifies their email and signs in.
+2. The member verifies their email when required by the Supabase project configuration, then signs in.
 3. The application opens their session dashboard.
 4. The member can sign out, reset a forgotten password, and update their display name.
 
-If registration or sign-in begins from an invitation link, preserve the invitation through verification and return the member to its session preview after authentication.
+Normal successful sign-in opens `#/home` for the current account. Same-tab sign-in from an intentional `#/invitation/...` link preserves that route for authenticated preview/join. If email verification or recovery opens another tab, the member returns to the original invitation link; V1 does not persist tokens for automatic cross-tab restoration. Restoring an existing signed-in session or refreshing its token preserves a valid current room route.
 
 ### 6.2 Create a reading session
 
@@ -102,7 +102,7 @@ If registration or sign-in begins from an invitation link, preserve the invitati
 2. They enter the book title, author, total chapters, and session visibility.
 3. A review state makes the selected visibility and fixed book details clear.
 4. Submission creates the session and creator membership together, with progress set to zero.
-5. The application opens the session page. For a private session, it presents a copyable invitation link.
+5. After confirmation, public creation returns to My reading room with the new session visible; private creation opens the saved room and presents copyable invitation controls. After closing confirmation, the member can open a public session from its saved library card.
 
 Use the book title as the session's display title. Separate sessions may use the same book details; they remain independent groups.
 
@@ -149,17 +149,17 @@ Leaving immediately removes access to session content and removes the member fro
 
 ## 7. Screens and navigation
 
-| Screen | Main content and actions |
-| --- | --- |
-| Welcome / authentication | Product explanation, register, sign in, reset password, email verification states. |
-| My sessions | Active memberships, each book, own progress, open session, create session, browse public sessions. |
-| Public sessions | Paginated public session cards and empty state; no search. |
-| Create session | Book title, author, chapter count, public/private selector, validation, create action. |
-| Session preview | Limited metadata and join action; invitation validation for private sessions. |
-| Session detail | Book summary, visibility, own progress, participant list, flat discussion, leave action, invitation link for private participants. |
-| Account | Display-name editing, password reset access, sign out. |
+| Screen                   | Main content and actions                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Welcome / authentication | Product explanation, register, sign in, reset password, email verification states.                                                 |
+| My sessions              | Active memberships, each book, own progress, open session, create session, browse public sessions.                                 |
+| Public sessions          | Paginated public session cards and empty state; no search.                                                                         |
+| Create session           | Book title, author, chapter count, public/private selector, validation, create action.                                             |
+| Session preview          | Limited metadata and join action; invitation validation for private sessions.                                                      |
+| Session detail           | Book summary, visibility, own progress, participant list, flat discussion, leave action, invitation link for private participants. |
+| Account                  | Display-name editing, password reset access, sign out.                                                                             |
 
-The session discussion uses **Load older comments** to fetch earlier history and initially opens on the latest comments. Participant lists also paginate when needed.
+The session discussion uses **Load older comments** to fetch earlier history and initially opens on the latest comments. Participant reads also paginate internally when needed; the UI presents the loaded active participant list.
 
 ## 8. Functional requirements
 
@@ -176,13 +176,13 @@ The session discussion uses **Load older comments** to fetch earlier history and
 
 **Supported implementation scope:** display-name editing through the existing Auth metadata update and profile-sync trigger. Display names remain nonunique. Username editing is requested only where an existing unique, authorized backend field/operation supports it; the current schema has no such support, so usernames are not implemented. Do not bypass this with unchecked Auth metadata. Profile photo uploads, email changes, and new password-change functionality are excluded from this enhancement.
 
-**Implementation/verification status:** implemented locally with automated identity-isolation, confirmation, persistence, and regression tests; hosted two-account and responsive browser verification remain pending. This statement does not mark live behavior complete. See IMPLEMENTATION_PLAN.md and PROFILE_TEST.md for evidence and manual checks.
+**Implementation/verification status:** implemented with automated identity-isolation, confirmation, persistence, and regression tests. The owner reports main Edit profile workflows manually verified and core layouts tested at 400px; exhaustive cross-tab races, deployed Auth/CORS failures and accessibility checks are not individually certified. See IMPLEMENTATION_PLAN.md and PROFILE_TEST.md for evidence and remaining checks.
 
 ### Sessions and books
 
 - Require title, author, positive integer chapter count, and visibility.
 - Trim text input and reject empty values.
-- Suggested limits: title 200 characters, author 200 characters, display name 50 characters, and 1–1,000 chapters. Enforce the same limits on the server.
+- Implemented server limits: title 200 characters, author 200 characters, display name 50 characters, and 1–1,000 chapters. Frontend validation follows these bounds.
 - Create the session, invitation credential when applicable, and creator membership atomically.
 - Prevent duplicate memberships and make repeated join requests safe.
 - Keep session setup fixed after creation; no session deletion, archiving, or host transfer UI in v1.
@@ -211,7 +211,7 @@ The session discussion uses **Load older comments** to fetch earlier history and
 ### Discussion
 
 - Require active membership to read or write comments.
-- Accept plain text, with a suggested maximum of 5,000 characters. Reject whitespace-only comments.
+- Accept plain text, with a maximum of 5,000 characters. Reject whitespace-only comments.
 - Render user text safely, without interpreting HTML.
 - Use a stable chronological order, with comment ID breaking timestamp ties.
 - Preserve comment creation time when edited; record the most recent edit time separately.
@@ -220,7 +220,7 @@ The session discussion uses **Load older comments** to fetch earlier history and
 
 ### Emoji reactions
 
-- Provide a small fixed emoji picker for v1, for example: 👍 ❤️ 😂 🎉 🤔 📚.
+- Provide the fixed supported emoji controls: 👍 ❤️ 😂 🎉 🤔 📚.
 - A member may add any number of distinct supported emoji to the same comment.
 - Toggling a selected emoji removes only that member's matching reaction.
 - Show aggregate counts and highlight the current member's selections.
@@ -231,16 +231,16 @@ The session discussion uses **Load older comments** to fetch earlier history and
 
 Use Supabase Auth for authentication and a PostgreSQL database for application data. The web app may use the client API for operations protected by Row Level Security (RLS). Use narrowly scoped database functions or server endpoints for operations that require transactions or invitation validation.
 
-### Proposed data model
+### Implemented data model
 
-| Table | Key fields | Purpose |
-| --- | --- | --- |
-| `profiles` | `id` linked to Auth user, `display_name`, `created_at`, `updated_at` | Public-facing member identity. |
-| `reading_sessions` | `id`, `created_by`, `book_title`, `book_author`, `total_chapters`, `visibility`, `created_at` | One immutable book setup per session. |
-| `session_invitations` | `session_id`, `token_hash`, `created_at` | Private invitation credential, inaccessible through ordinary client reads. |
-| `session_memberships` | `session_id`, `user_id`, `completed_chapters`, `joined_at`, `left_at`, `progress_updated_at` | Membership and latest progress; null `left_at` means active. |
-| `comments` | `id`, `session_id`, `author_id`, `body`, `client_request_id`, `created_at`, `updated_at` | Flat session discussion. |
-| `comment_reactions` | `comment_id`, `user_id`, `emoji`, `created_at` | Individual emoji selections. |
+| Table                                  | Key fields                                                                                                   | Purpose                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `profiles`                             | `id` linked to Auth user, `display_name`, `created_at`, `updated_at`                                         | Public-facing member identity.                                             |
+| `reading_sessions`                     | `id`, `created_by`, `book_title`, `book_author`, `total_chapters`, `visibility`, `cover_style`, `created_at` | One immutable book setup per session.                                      |
+| `bookclub_private.session_invitations` | `session_id`, `token`, `token_hash`, `created_at`                                                            | Private invitation credential, inaccessible through ordinary client reads. |
+| `session_memberships`                  | `session_id`, `user_id`, `completed_chapters`, `joined_at`, `left_at`, `progress_updated_at`                 | Membership and latest progress; null `left_at` means active.               |
+| `comments`                             | `id`, `session_id`, `author_id`, `body`, `client_request_id`, `created_at`, `updated_at`                     | Flat session discussion.                                                   |
+| `comment_reactions`                    | `comment_id`, `user_id`, `emoji`, `created_at`                                                               | Individual emoji selections.                                               |
 
 Book details are embedded in the session for v1. There is no shared book catalog or separate thread table: each session inherently owns one discussion.
 
@@ -264,7 +264,7 @@ Book details are embedded in the session for v1. There is no shared book catalog
 - Allow reaction creation and deletion only for the authenticated member, on a comment in a session they actively participate in.
 - Expose display names only where needed for public creator attribution or authorized session participation; do not expose a browsable profile directory.
 - Disallow direct client writes to session setup, membership state, and invitation credentials. Use protected create, join, leave, and invitation-sharing operations.
-- Validate private invitation credentials on the server. Store a hash; return the raw token at creation and provide authorized participants a copyable link through a protected retrieval mechanism, such as server-side encrypted token storage. Never include tokens in public lists or application logs.
+- Validate private invitation credentials on the server. Store a lookup hash and the raw reusable token in the non-exposed `bookclub_private` table; provide active participants a copyable token through `get_session_invitation`. This is access-controlled storage, not application-layer encryption. Never include tokens in public lists or application logs.
 - Invitation links are reusable and do not expire in v1. Revocation, rotation, and per-person invitations are outside scope.
 - Protected operations derive the acting user from authentication, check membership explicitly, and reject attempts to set another user's identity.
 - Any privileged database function must restrict its callable surface and perform authorization checks rather than relying on its elevated privileges.
@@ -278,7 +278,7 @@ Use cursor pagination for session and comment feeds. Return consistent errors fo
 
 ### Data freshness
 
-Realtime subscriptions are optional for v1. The baseline refreshes data on page entry, after successful mutations, and when the member explicitly refreshes. This does not create notifications. If Realtime is added, apply the same session access restrictions to subscriptions and tear them down after leaving or signing out.
+V1 implements no realtime subscriptions. Relevant views refresh on page entry, successful mutations, and explicit refresh; other members' comments, reactions, progress, and profile names are snapshots until refreshed. This creates no notifications. Backend access revocation denies future reads/writes but cannot remotely erase content already delivered to an open page. Concurrent paginated reads are not a transactional snapshot.
 
 ## 10. UX, reliability, and accessibility
 
@@ -331,6 +331,10 @@ Realtime subscriptions are optional for v1. The baseline refreshes data on page 
 - Manual responsive and keyboard checks for the main screens.
 - Cover lookup tests for verified mappings, careful title/author matching, unknown/ambiguous books, external API/image failures, cache/request limits, existing/new sessions, and public/private listings and details. Verify live cover rendering and fallbacks in Chrome separately from mocked tests.
 
+### Current verification evidence
+
+The owner reports that core V1 main workflows have been manually tested, including layouts at 400px. Milestones 1–5, automatic covers, Edit profile, and the post-login fix are implemented; this does not certify every acceptance criterion on every environment. The login fix has automated regressions; its dedicated Chrome retest was not individually reported. IMPLEMENTATION_PLAN.md distinguishes source/automated evidence from owner reports and lists remaining edge cases. V1_AUDIT.md records repository readiness and current check results. The assistant performed no hosted-data writes or new browser-account testing during the documentation audit.
+
 ### Deliverables
 
 - Responsive web application connected to Supabase.
@@ -339,7 +343,7 @@ Realtime subscriptions are optional for v1. The baseline refreshes data on page 
 - Setup and deployment instructions.
 - Verification results for the acceptance criteria.
 
-The frontend framework and hosting provider remain implementation choices. Open Library provides the automatic book-cover enhancement described in Section 8. No email-notification or analytics integration is required beyond account authentication email delivery.
+The frontend is React/TypeScript with Vite. A hosting provider has not been selected/configured in this repository; the current build assumes static hosting at the origin root. Open Library provides the automatic book-cover enhancement described in Section 8. No email-notification or analytics integration is required beyond account authentication email delivery.
 
 ## 13. Explicitly outside v1
 
@@ -354,11 +358,11 @@ The frontend framework and hosting provider remain implementation choices. Open 
 - Social following, recommendations, ratings, achievements, and payments.
 - Self-service account deletion; any launch requirement for account/data removal needs a separately defined operational process.
 
-## 14. Decisions to confirm before implementation
+## 14. V1 decisions and future changes
 
-- Whether reusable private invitation links match the intended privacy model, given that any participant can share them and v1 has no host permissions.
-- Whether entering only a total chapter count is sufficient, or creation must also accept individual chapter titles.
-- Whether fixed session details and the lack of session deletion are acceptable for v1.
-- Whether email/password sign-in and the proposed emoji set fit the intended audience.
+- Private access uses reusable links shareable by any active participant; V1 has no host approval, expiry or revocation UI.
+- Creation accepts a total chapter count, not custom chapter titles/content.
+- Session details are fixed; no session deletion or host transfer UI is included.
+- Email/password and the six supported emoji controls are implemented.
 
-These decisions do not prevent reviewing this specification; changes should update the relevant requirements and acceptance criteria before development.
+These are implemented V1 decisions, not unresolved prerequisites. Any later change should be separately scoped and reflected in requirements, authorization and acceptance tests. This audit adds no feature work.

@@ -1,5 +1,7 @@
 # Milestone 5 — Emoji reaction verification
 
+**Current verification status (November 13, 2026 audit):** the owner reports core V1 main workflows manually tested, including mobile layouts at 400px. This guide remains a detailed checklist, not a claim that every failure, concurrency, authorization, device or accessibility case passed. See [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) for current feature status and remaining checks. Earlier implementation-specific observations below are historical unless explicitly updated.
+
 Automated tests run with synthetic fixtures and mocked frontend transport, plus the unchanged migration in local PostgreSQL. They do not prove hosted Supabase or Chrome behavior. The assistant has not performed the following live tests. Use existing Iney and Mia Rose accounts; do not recreate them, reset credentials, or paste credentials/tokens into chat.
 
 ## Start and open a shared room

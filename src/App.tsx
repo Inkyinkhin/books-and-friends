@@ -67,6 +67,12 @@ function navigate(path: string) {
   window.scrollTo({ top: 0, behavior: 'instant' })
 }
 
+function navigateAfterSignIn() {
+  // The invitation URL is the only intentional login continuation. Never save
+  // its credential (or a previous account's room URL) as a general return path.
+  if (!window.location.hash.startsWith('#/invitation/')) navigate('home')
+}
+
 export default function App() {
   const { sessions, update, storageWarning } = useWorkspace()
   const [path, setPath] = useState(route)
@@ -136,6 +142,7 @@ export default function App() {
     if (!supabase) return
     let active = true
     let authEventReceived = false
+    let authenticatedId: string | null | undefined
     supabase.auth
       .getSession()
       .then(({ data, error }) => {
@@ -144,6 +151,7 @@ export default function App() {
           setAuthError(
             'Account access could not be restored. You can try signing in again.',
           )
+        authenticatedId = data.session?.user.id ?? null
         setUser(data.session?.user ?? null)
         setAuthReady(true)
       })
@@ -158,6 +166,15 @@ export default function App() {
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (!active) return
       authEventReceived = true
+      const nextId = session?.user.id ?? null
+      if (
+        (event === 'SIGNED_OUT' && route().startsWith('reading-room/')) ||
+        (event === 'SIGNED_IN' &&
+          authenticatedId !== undefined &&
+          authenticatedId !== nextId)
+      )
+        navigateAfterSignIn()
+      authenticatedId = nextId
       setUser(session?.user ?? null)
       setAuthReady(true)
       if (event === 'PASSWORD_RECOVERY') setDialog('recovery')
@@ -819,6 +836,7 @@ export default function App() {
                 : dialog
             }
             onResetPassword={() => setDialog('forgot')}
+            onAuthenticated={navigateAfterSignIn}
             onProfileSaved={(updatedUser, profile) => {
               if (
                 currentAccount.current !== profile.id ||
